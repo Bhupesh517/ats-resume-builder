@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Experience{% endblock %}
+
+{% block content %}
+<h2>Experience / Internship (Optional)</h2>
+
+<!-- ✅ Guidance message for users -->
+<div class="card" style="background:#f9f9f9;">
+    <strong>Note:</strong><br>
+    This section is optional.<br>
+    If you have completed any <b>internship or job</b>, please add it below.<br>
+    If you <b>do not have any internship or work experience</b>, you can
+    <b>skip this section</b> and continue to the next page.
+</div>
+
+<br>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <!-- ✅ Clear button text -->
+    <button>Add Internship / Experience</button>
+</form>
+
+<hr>
+
+{% for e in experiences %}
+<div class="card">
+    <strong>{{ e.role }}</strong> ({{ e.exp_type }})<br>
+    {{ e.company }} | {{ e.duration }}<br>
+    {{ e.description }}
+</div>
+{% empty %}
+<p>No experience added.</p>
+{% endfor %}
+
+<div class="nav-actions">
+    <!-- ✅ Clear skip option -->
+    <a href="{% url 'add_certifications' resume.id %}">
+        Skip & Continue → Certifications
+    </a>
+</div>
+{% endblock %}

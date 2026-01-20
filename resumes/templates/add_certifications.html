@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Certifications{% endblock %}
+
+{% block content %}
+<h2>Certifications (Optional)</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Add Certification</button>
+</form>
+
+<hr>
+
+{% for c in certifications %}
+<div class="card">
+    <strong>{{ c.name }}</strong><br>
+    {{ c.issuer }} {{ c.year }}
+</div>
+{% empty %}
+<p>No certifications added.</p>
+{% endfor %}
+
+<div class="nav-actions">
+    <a href="{% url 'resume_preview' resume.id %}">Next → Preview</a>
+</div>
+{% endblock %}

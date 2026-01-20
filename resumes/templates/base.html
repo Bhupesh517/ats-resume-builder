@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}ATS Resume Builder{% endblock %}</title>
+
+    <!-- Mobile Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Basic Styling -->
+    <style>
+
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f9fafb;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #111827;
+            color: #ffffff;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #111827;
+        }
+
+        /* ===== Info Message Box ===== */
+        .info-box {
+            background: #f1f5ff;
+            border-left: 5px solid #3b82f6;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* ===== Progress Bar ===== */
+        .progress {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .progress span {
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            font-size: 12px;
+        }
+
+        .progress .active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        /* ===== Forms ===== */
+        form p {
+            margin-bottom: 15px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Cards ===== */
+        .card {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: #f9fafb;
+        }
+
+        /* ===== Navigation Buttons ===== */
+        .nav-actions {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        footer {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 16px;
+            }
+        }
+
+    /* ===== STEP NAV BAR ===== */
+.step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 15px 0 25px;
+}
+
+.step-nav a,
+.step-nav span {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid #d1d5db;
+    background: #f3f4f6;
+    color: #6b7280;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+.step-nav a.done {
+    color: #2563eb;
+    border-color: #2563eb;
+    background: #eef2ff;
+    pointer-events: auto;
+}
+
+.step-nav span.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    font-weight: bold;
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ATS Resume Builder</h1>
+</header>
+
+<div class="container">
+
+    {% if resume %}
+    <div class="step-nav">
+        <a href="{% url 'create_resume' %}" class="{% if active_step != 'personal' %}done{% endif %}">Personal</a>
+
+        <a href="{% url 'add_skills' resume.id %}" class="{% if active_step not in 'personal skills' %}done{% endif %}">Skills</a>
+
+        <a href="{% url 'add_education' resume.id %}" class="{% if active_step not in 'personal skills education' %}done{% endif %}">Education</a>
+
+        <a href="{% url 'add_projects' resume.id %}" class="{% if active_step not in 'personal skills education projects' %}done{% endif %}">Projects</a>
+
+        <a href="{% url 'add_experience' resume.id %}" class="{% if active_step not in 'personal skills education projects experience' %}done{% endif %}">Experience</a>
+
+        <a href="{% url 'add_certifications' resume.id %}" class="{% if active_step not in 'personal skills education projects experience certifications' %}done{% endif %}">Certifications</a>
+
+        {% if active_step == 'preview' %}
+            <span class="active">Preview</span>
+        {% else %}
+            <span>Preview</span>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+
+<footer>
+    © 2026 ATS Resume Builder
+</footer>
+
+</body>
+</html>

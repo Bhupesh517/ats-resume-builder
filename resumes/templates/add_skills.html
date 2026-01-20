@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<h2>Skills</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Add Skill</button>
+</form>
+
+<hr>
+
+{% for skill in skills %}
+<div class="card">
+    <strong>{{ skill.category }}:</strong> {{ skill.name }}
+</div>
+{% empty %}
+<p>No skills added yet.</p>
+{% endfor %}
+
+<div class="nav-actions">
+    <a href="{% url 'add_education' resume.id %}">Next → Education</a>
+</div>
+{% endblock %}

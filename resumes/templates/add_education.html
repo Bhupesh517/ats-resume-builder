@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Education{% endblock %}
+
+{% block content %}
+<h2>Education</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Add Education</button>
+</form>
+
+<hr>
+
+{% for e in education_list %}
+<div class="card">
+    <strong>{{ e.level }}</strong><br>
+    {{ e.institution }}<br>
+    {{ e.degree }} {{ e.branch }}<br>
+    {{ e.year }} | {{ e.score }}
+</div>
+{% empty %}
+<p>No education added.</p>
+{% endfor %}
+
+<div class="nav-actions">
+    <a href="{% url 'add_projects' resume.id %}">Next → Projects</a>
+</div>
+{% endblock %}

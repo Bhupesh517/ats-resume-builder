@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Resume Preview{% endblock %}
+
+{% block content %}
+
+<!-- Progress Bar -->
+<!--<div class="progress">
+    <span>Personal</span>
+    <span>Skills</span>
+    <span>Education</span>
+    <span>Projects</span>
+    <span>Experience</span>
+    <span>Certifications</span>
+    <span class="active">Preview</span>
+</div> -->
+<div class="info-box">
+    <strong>Almost done!</strong><br>
+    Review your resume below. If everything looks good, download your ATS-friendly resume.
+</div>
+
+<!-- PERSONAL DETAILS -->
+<h2>{{ resume.full_name }}</h2>
+<p>
+{{ resume.email }} | {{ resume.phone }} | {{ resume.location }}
+</p>
+
+{% if resume.linkedin %}
+<p>LinkedIn: {{ resume.linkedin }}</p>
+{% endif %}
+
+{% if resume.github %}
+<p>GitHub: {{ resume.github }}</p>
+{% endif %}
+
+<hr>
+
+<!-- SUMMARY -->
+{% if resume.summary %}
+<h3>PROFESSIONAL SUMMARY</h3>
+<p>{{ resume.summary }}</p>
+{% endif %}
+
+<hr>
+
+<!-- SKILLS -->
+{% if skills %}
+<h3>SKILLS</h3>
+<p>
+{% for s in skills %}
+    {{ s.name }}{% if not forloop.last %}, {% endif %}
+{% endfor %}
+</p>
+<hr>
+{% endif %}
+
+<!-- EDUCATION -->
+{% if education %}
+<h3>EDUCATION</h3>
+{% for edu in education %}
+<p>
+<strong>{{ edu.degree }}</strong> – {{ edu.institution }}<br>
+{{ edu.year }}
+</p>
+{% endfor %}
+<hr>
+{% endif %}
+
+<!-- PROJECTS -->
+{% if projects %}
+<h3>PROJECTS</h3>
+{% for p in projects %}
+<p>
+<strong>{{ p.title }}</strong><br>
+
+{% if p.github_link %}
+GitHub: {{ p.github_link }}<br>
+{% endif %}
+
+{% if p.live_link %}
+Live: {{ p.live_link }}<br>
+{% endif %}
+
+• {{ p.description|linebreaksbr }}
+</p>
+{% endfor %}
+<hr>
+{% endif %}
+
+<!-- EXPERIENCE -->
+{% if experiences %}
+<h3>EXPERIENCE / INTERNSHIP</h3>
+{% for e in experiences %}
+<p>
+<strong>{{ e.role }}</strong> – {{ e.company }}<br>
+{{ e.duration }}<br>
+• {{ e.description|linebreaksbr }}
+</p>
+{% endfor %}
+<hr>
+{% endif %}
+
+<!-- CERTIFICATIONS -->
+{% if certifications %}
+<h3>CERTIFICATIONS</h3>
+<ul>
+{% for c in certifications %}
+    <li>{{ c.name }}</li>
+{% endfor %}
+</ul>
+<hr>
+{% endif %}
+
+<!-- DOWNLOAD BUTTON -->
+<div style="text-align:center; margin-top:25px;">
+    <a href="{% url 'download_resume_pdf' resume.id %}"
+       style="padding:10px 15px; background:#000; color:#fff; text-decoration:none;">
+        Download ATS Resume (PDF)
+    </a>
+</div>
+
+{% endblock %}

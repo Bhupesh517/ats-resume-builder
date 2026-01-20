@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<h2>Projects</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Add Project</button>
+</form>
+
+<hr>
+
+{% for p in projects %}
+<div class="card">
+    <strong>{{ p.title }}</strong> ({{ p.project_type }})<br>
+    {{ p.duration }}<br>
+    {{ p.description }}<br>
+    <b>Tech:</b> {{ p.technologies }}
+</div>
+{% empty %}
+<p>No projects added.</p>
+{% endfor %}
+
+<div class="nav-actions">
+    <a href="{% url 'add_experience' resume.id %}">Next → Experience</a>
+</div>
+{% endblock %}

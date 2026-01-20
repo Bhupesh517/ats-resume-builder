@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ATS Resume</title>
+
+    <style>
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            color: #000;
+            line-height: 1.5;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 13px;
+            border-bottom: 1px solid #000;
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+
+        p {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>{{ resume.full_name }}</h1>
+<p>
+    {{ resume.email }} | {{ resume.phone }} | {{ resume.location }}
+</p>
+
+{% if resume.summary %}
+<h2>SUMMARY</h2>
+<p>{{ resume.summary }}</p>
+{% endif %}
+
+{% if skills %}
+<h2>SKILLS</h2>
+{% regroup skills by category as skill_list %}
+{% for group in skill_list %}
+<p><strong>{{ group.grouper }}:</strong>
+{% for s in group.list %}
+{{ s.name }}{% if not forloop.last %}, {% endif %}
+{% endfor %}
+</p>
+{% endfor %}
+{% endif %}
+
+{% if education %}
+<h2>EDUCATION</h2>
+{% for e in education %}
+<p>
+<strong>{{ e.degree }} {{ e.branch }}</strong><br>
+{{ e.institution }} | {{ e.year }} | {{ e.score }}
+</p>
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+<h2>PROJECTS</h2>
+{% for p in projects %}
+<p>
+<strong>{{ p.title }}</strong> | {{ p.duration }}<br>
+{{ p.description }}<br>
+Technologies: {{ p.technologies }}
+</p>
+{% endfor %}
+{% endif %}
+
+{% if experiences %}
+<h2>EXPERIENCE</h2>
+{% for e in experiences %}
+<p>
+<strong>{{ e.role }}</strong> ({{ e.exp_type }})<br>
+{{ e.company }} | {{ e.duration }}<br>
+{{ e.description }}
+</p>
+{% endfor %}
+{% endif %}
+
+{% if certifications %}
+<h2>CERTIFICATIONS</h2>
+{% for c in certifications %}
+<p>
+{{ c.name }}{% if c.issuer %} – {{ c.issuer }}{% endif %}{% if c.year %} ({{ c.year }}){% endif %}
+</p>
+{% endfor %}
+{% endif %}
+
+</body>
+</html>
